@@ -1,0 +1,41 @@
+[
+  {
+    "name": "Performance Review on Python Save",
+    "version": "1.0.0",
+    "description": "Analyze Python files for common performance anti-patterns when saved",
+    "when": {
+      "type": "fileEdited",
+      "patterns": ["**/*.py"]
+    },
+    "then": {
+      "type": "askAgent",
+      "prompt": "Review this Python code for performance implications. Check for: string concatenation in loops, inefficient data structures, blocking operations in async code, N+1 patterns, and unnecessary iterations. Suggest optimizations if found."
+    }
+  },
+  {
+    "name": "Benchmark Setup Helper",
+    "version": "1.0.0",
+    "description": "Suggest benchmarking setup when test files are created",
+    "when": {
+      "type": "fileCreated",
+      "patterns": ["**/test_*.py", "**/*_test.py", "**/tests/**/*.py"]
+    },
+    "then": {
+      "type": "askAgent",
+      "prompt": "This looks like a test file. Would you like help setting up performance benchmarks? I can suggest pytest-benchmark integration or timeit-based benchmarks for performance-critical code."
+    }
+  },
+  {
+    "name": "Profiling Guidance",
+    "version": "1.0.0",
+    "description": "Offer profiling help when performance-related comments are found",
+    "when": {
+      "type": "fileEdited",
+      "patterns": ["**/*.py"]
+    },
+    "then": {
+      "type": "askAgent",
+      "prompt": "I noticed performance-related comments in this code. Would you like me to help set up profiling? I can guide you through cProfile, memory_profiler, or py-spy depending on your needs."
+    }
+  }
+]
